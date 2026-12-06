@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Publish a Website App on Google Play (AAB Checklist)</title>
+<meta name="description" content="A practical checklist for publishing a website-based Android app on Google Play: AAB, signing key, store listing, privacy policy and common rejection causes.">
+<meta name="keywords" content="publish app on google play, aab file, website app google play, play console checklist, android app signing key, webview app policy, upload android app bundle, app store listing">
+<link rel="canonical" href="https://smartrixlabs.github.io/appmint/guides/publish-website-app-google-play.html">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Publish a Website App on Google Play (AAB Checklist)"><meta property="og:description" content="A practical checklist for publishing a website-based Android app on Google Play: AAB, signing key, store listing, privacy policy and common rejection causes.">
+<meta property="og:url" content="https://smartrixlabs.github.io/appmint/guides/publish-website-app-google-play.html"><meta property="og:image" content="https://smartrixlabs.github.io/appmint/appmint-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../appmint-icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to Publish a Website App on Google Play (AAB Checklist)","description":"A practical checklist for publishing a website-based Android app on Google Play: AAB, signing key, store listing, privacy policy and common rejection causes.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/appmint/appmint-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/appmint/guides/publish-website-app-google-play.html","about":{"@type":"SoftwareApplication","name":"AppMint","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.freewebtoapk"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AppMint","item":"https://smartrixlabs.github.io/appmint/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/appmint/guides/"},{"@type":"ListItem","position":3,"name":"How to Publish a Website App on Google Play (AAB Checklist)","item":"https://smartrixlabs.github.io/appmint/guides/publish-website-app-google-play.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I upload an APK instead of an AAB?","acceptedAnswer":{"@type":"Answer","text":"New apps on Google Play need an AAB. Use the APK for testing on your own phone and for sharing outside the store where allowed."}},{"@type":"Question","name":"What happens if I lose my signing key?","acceptedAnswer":{"@type":"Answer","text":"You may not be able to publish updates under the same app. Back the key up before your first release. If you use Play App Signing, Google holds the app signing key and you keep an upload key; check Play Console's help for recovery options."}},{"@type":"Question","name":"Will Google approve my website app?","acceptedAnswer":{"@type":"Answer","text":"No one can promise that. Review depends on your app, listing and policy compliance. Following the checklist above reduces avoidable problems."}},{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Install AppMint from Google Play, build your app and generate both the APK and the AAB. If you prefer a computer, the web builder is at freewebtoapk.com."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#16c47f;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">AppMint</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>How to Publish a Website App on Google Play (AAB Checklist)</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 5 min read</div>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+<p>Building an Android app from a website takes minutes. Getting it through Google Play takes more care. This guide walks through the practical steps and the mistakes that most often slow people down. It uses <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint</a> as the builder, but the Play Console steps apply to any app bundle.</p>
+
+<p>A note up front: nobody can promise that a particular app will be approved. Google reviews every app against its policies, and those policies change. Treat this as a checklist that improves your odds, not a guarantee.</p>
+
+<h2>APK or AAB?</h2>
+
+<p>An <strong>APK</strong> is an installable file. You can send it to friends or install it on your own phone. An <strong>AAB</strong> (Android App Bundle) is the format Google Play asks for when you upload a new app. Google then produces the right installs for each phone. AppMint creates both: a signed APK to test with and an AAB for the store.</p>
+
+<h2>Before you build: decisions you cannot undo</h2>
+
+<ul>
+<li><strong>Package name.</strong> This is your app's permanent ID, such as com.yourbrand.app. It cannot be changed after publishing. Pick it once, in lowercase, and write it down.</li>
+<li><strong>Signing key.</strong> Every update you publish must be signed by the same key (or, with Play App Signing, by an upload key Google recognises). Back it up in more than one safe place and never share it publicly.</li>
+<li><strong>App name and icon.</strong> You can change these later, but a clean icon and a clear name help your listing from day one.</li>
+</ul>
+
+<h2>Step by step: from website to Play Console</h2>
+
+<ol>
+<li><strong>Build the app in AppMint.</strong> Add navigation (a side menu or bottom tabs), an offline page and any features your site needs. Install the APK on your phone and test every main page.</li>
+<li><strong>Generate the AAB</strong> from the same build screen. Save the file and your signing key somewhere safe.</li>
+<li><strong>Create a Google Play developer account</strong> if you do not have one. Google charges a one-time registration fee and asks for identity verification. Check Google's current requirements, because they differ by account type and country.</li>
+<li><strong>Create the app in Play Console.</strong> Enter the name, language, and whether it is an app or a game, and whether it is free or paid.</li>
+<li><strong>Complete the store listing.</strong> You need a short description, a full description, a 512 by 512 icon, a feature graphic and phone screenshots.</li>
+<li><strong>Fill in the policy forms.</strong> These include content rating, target audience, data safety, ads declaration and a privacy policy link.</li>
+<li><strong>Upload the AAB</strong> to a testing track first, add release notes and send it for review.</li>
+<li><strong>Test, then promote to production</strong> when you are happy. New personal developer accounts may face extra testing requirements before production access; check the current rules in Play Console.</li>
+</ol>
+
+<h2>The store listing: be honest and specific</h2>
+
+<p>Describe what the app does for people, in plain language. Do not stuff keywords, claim features you do not have, or use another brand's name or logo. Use real screenshots from your app. If your app shows content from a website, say so clearly in the description.</p>
+
+<h2>Privacy policy and data safety</h2>
+
+<p>You need a public privacy policy page that explains what data your app and website collect. The data safety form must match reality: if your site uses analytics, sign-in, ads or push notifications, declare them. Mismatches between the form and the app's behaviour are a common cause of rejection.</p>
+
+<p>Permissions are part of this picture. An AppMint app declares internet access by default and adds camera, location, storage or other permissions only when you tick them. Request only what the app truly uses, and be ready to explain each one.</p>
+
+<h2>Avoid the "thin wrapper" problem</h2>
+
+<p>Google's policies discourage apps that add no value beyond a website in a frame. A website app can still be a good app if it gives people a reason to install it. Ways to add real value with AppMint:</p>
+
+<ul>
+<li>Bottom tabs or a side menu so navigation feels native.</li>
+<li>An offline page so the app behaves well without a connection.</li>
+<li>Push notifications that are genuinely useful.</li>
+<li>Device features your users need, such as camera upload or location.</li>
+<li>Consistent branding with a splash screen and matching bar colours, including dark mode.</li>
+</ul>
+
+<h2>Content you do not own</h2>
+
+<p>Only publish a website you own or have written permission to publish as an app. Wrapping someone else's site, or an app that copies a brand, is a fast route to removal and can also be a legal problem.</p>
+
+<h2>Ads, if you use them</h2>
+
+<p>If your app shows AdMob ads, declare that in Play Console and follow the advertising policies. Do not place ads where people may tap by accident, and never ask people to tap your ads. We cover this in more detail in our guide on monetising a web app with AdMob.</p>
+
+<h2>Common rejection reasons and what to do</h2>
+
+<table>
+<thead><tr><th>Cause</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Minimum functionality</td><td>Add navigation, offline handling and clear value beyond the website.</td></tr>
+<tr><td>Privacy policy missing or mismatched</td><td>Publish the policy and match the data safety form to the app.</td></tr>
+<tr><td>Misleading listing</td><td>Remove exaggerated claims; use real screenshots.</td></tr>
+<tr><td>Permissions not justified</td><td>Untick what you do not use and rebuild.</td></tr>
+<tr><td>Impersonation or copied content</td><td>Use only your own brand and content.</td></tr>
+<tr><td>Broken app on review device</td><td>Test on a real phone, in light and dark mode, with and without a network.</td></tr>
+</tbody>
+</table>
+
+<h2>Releasing updates</h2>
+
+<p>Every release needs a higher version code than the last. Use AppMint's <strong>Update the App</strong> screen: it reopens the app with all your settings, suggests the next version number above what you shipped and keeps the same signing key. Upload the new AAB to Play Console and add release notes.</p>
+
+<h2>FAQ</h2>
+
+<h3>Can I upload an APK instead of an AAB?</h3>
+<p>New apps on Google Play need an AAB. Use the APK for testing on your own phone and for sharing outside the store where allowed.</p>
+
+<h3>What happens if I lose my signing key?</h3>
+<p>You may not be able to publish updates under the same app. Back the key up before your first release. If you use Play App Signing, Google holds the app signing key and you keep an upload key; check Play Console's help for recovery options.</p>
+
+<h3>Will Google approve my website app?</h3>
+<p>No one can promise that. Review depends on your app, listing and policy compliance. Following the checklist above reduces avoidable problems.</p>
+
+<h3>How do I start?</h3>
+<p>Install <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint from Google Play</a>, build your app and generate both the APK and the AAB. If you prefer a computer, the web builder is at freewebtoapk.com.</p>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+</article>
+<section><h2>More AppMint guides</h2><ul class="rel"><li><a href="admob-ads-android-web-app.html">Monetise a Web App with AdMob: Banner, Interstitial, Rewarded</a></li><li><a href="convert-website-to-android-app.html">Convert a Website to an Android App on Your Phone (Free)</a></li><li><a href="html-zip-to-offline-android-app.html">Turn an HTML, ZIP or React Build into an Offline Android App</a></li><li><a href="push-notifications-website-app.html">Add Push Notifications to a Website App Without a Server</a></li></ul><p><a href="../">AppMint home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>

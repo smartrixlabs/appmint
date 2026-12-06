@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn an HTML, ZIP or React Build into an Offline Android App</title>
+<meta name="description" content="Package HTML, CSS and JavaScript, a ZIP of a static site or a React/Vite build into an offline Android app on your phone, with AppMint. Steps and tips.">
+<meta name="keywords" content="html to apk, zip to apk, react build to android app, vite to apk, offline android app, html5 game to apk, static site to app, package web app android">
+<link rel="canonical" href="https://smartrixlabs.github.io/appmint/guides/html-zip-to-offline-android-app.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Turn an HTML, ZIP or React Build into an Offline Android App"><meta property="og:description" content="Package HTML, CSS and JavaScript, a ZIP of a static site or a React/Vite build into an offline Android app on your phone, with AppMint. Steps and tips.">
+<meta property="og:url" content="https://smartrixlabs.github.io/appmint/guides/html-zip-to-offline-android-app.html"><meta property="og:image" content="https://smartrixlabs.github.io/appmint/appmint-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../appmint-icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Turn an HTML, ZIP or React Build into an Offline Android App","description":"Package HTML, CSS and JavaScript, a ZIP of a static site or a React/Vite build into an offline Android app on your phone, with AppMint. Steps and tips.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/appmint/appmint-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/appmint/guides/html-zip-to-offline-android-app.html","about":{"@type":"SoftwareApplication","name":"AppMint","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.freewebtoapk"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AppMint","item":"https://smartrixlabs.github.io/appmint/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/appmint/guides/"},{"@type":"ListItem","position":3,"name":"Turn an HTML, ZIP or React Build into an Offline Android App","item":"https://smartrixlabs.github.io/appmint/guides/html-zip-to-offline-android-app.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the app work with no internet?","acceptedAnswer":{"@type":"Answer","text":"Yes, for everything packaged in the ZIP. Anything that calls an outside server still needs a connection."}},{"@type":"Question","name":"Can I use a React or Vite project?","acceptedAnswer":{"@type":"Answer","text":"Yes. Build it for production, zip the output folder and import it. Check routing and avoid dependencies that load from a CDN."}},{"@type":"Question","name":"Is there a file size limit?","acceptedAnswer":{"@type":"Answer","text":"Larger projects make larger apps, so optimise images, audio and video before zipping. Google Play has its own size limits for uploads; check the current numbers in Play Console."}},{"@type":"Question","name":"Where do I start?","acceptedAnswer":{"@type":"Answer","text":"Get AppMint on Google Play, pick your ZIP and build a first version. You can also use the browser builder at freewebtoapk.com."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#16c47f;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">AppMint</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>Turn an HTML, ZIP or React Build into an Offline Android App</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 5 min read</div>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+<p>Not every web project lives on a server. Maybe you have a folder of HTML, CSS and JavaScript, a static site, a game or a production build from React or Vite. You can package those files inside an Android app so they run offline, with no hosting needed. This guide explains how, what to prepare and what to test.</p>
+
+<p>We use <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint</a>, a free app builder by Smartrix Labs that works on your phone. The result is a signed APK to install immediately and an AAB if you want to publish on Google Play.</p>
+
+<h2>Website app vs bundled app</h2>
+
+<table>
+<thead><tr><th></th><th>Website app</th><th>Bundled (HTML / ZIP) app</th></tr></thead>
+<tbody>
+<tr><td>Where the pages live</td><td>On your server</td><td>Inside the app</td></tr>
+<tr><td>Works offline</td><td>Shows an offline page</td><td>Fully offline</td></tr>
+<tr><td>Update content</td><td>Edit the site</td><td>Rebuild the app</td></tr>
+<tr><td>Hosting cost</td><td>You need a host</td><td>None for static files</td></tr>
+</tbody>
+</table>
+
+<p>Choose a bundled app when your project is static, when you want it to work without a connection, or when it is a game or tool that does not need a server.</p>
+
+<h2>What can go in the ZIP</h2>
+
+<ul>
+<li>Plain HTML, CSS and JavaScript sites.</li>
+<li>A production build from a framework such as React or Vue with Vite (the folder usually called dist).</li>
+<li>HTML5 and canvas or WebGL games.</li>
+<li>Progressive tools, calculators, portfolios, brochures and course material.</li>
+</ul>
+
+<p>What does not work offline is anything that needs a live backend. If your project calls an API, the app needs a connection for those calls, and the API must be reachable from the phone.</p>
+
+<h2>Step by step: HTML or ZIP to app</h2>
+
+<ol>
+<li><strong>Prepare the project.</strong> For a framework project, run the production build on your computer. Pick the folder that contains index.html at its top level. For plain sites, make sure index.html is at the root of the folder.</li>
+<li><strong>Zip it.</strong> Zip the contents of the folder, not the folder itself, so index.html sits at the top of the archive. Move the ZIP to your phone.</li>
+<li><strong>Open AppMint</strong> (<a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">free on Google Play</a>) and choose the ZIP option. A single HTML file works too: paste the code or pick the file.</li>
+<li><strong>Choose the name, icon and orientation.</strong> Games usually want landscape and fullscreen; tools and sites usually want portrait.</li>
+<li><strong>Select the device features you need.</strong> Camera, location, file download and so on. Leave everything else off.</li>
+<li><strong>Tap Build</strong> and install the APK on your phone.</li>
+<li><strong>Test with the network off.</strong> Turn on airplane mode, open the app and use every screen.</li>
+</ol>
+
+<h2>Preparing a React or Vite build</h2>
+
+<p>Single-page apps need a little care when they run from files inside an app instead of a web server.</p>
+
+<ul>
+<li><strong>Use relative or app-friendly paths.</strong> A build that references /assets/file.js works in AppMint, but check images and fonts in the real app anyway.</li>
+<li><strong>Prefer hash routes for navigation</strong> (addresses like #/about) where your router supports them, because there is no server to answer deep links.</li>
+<li><strong>Avoid CDN-only dependencies.</strong> Scripts loaded from a content delivery network will not load offline. Install them as packages and bundle them.</li>
+<li><strong>Keep secrets out of the code.</strong> Anything in client-side JavaScript can be read by users. Do not put private API keys in a build you distribute.</li>
+<li><strong>Handle environment variables at build time.</strong> Values such as VITE_ names are baked into the bundle when you build, so set them before you create the ZIP.</li>
+</ul>
+
+<h2>Importing a project exported from an AI studio</h2>
+
+<p>If you made a React project with an AI app studio and exported it as a ZIP, AppMint can import it. It checks the export before building and warns about problems such as missing package files, scripts that depend on browser-only import maps or code that reads server-side environment variables. If your project depends on a hosted back end, you will need that back end's web address.</p>
+
+<h2>Device features from inside your pages</h2>
+
+<p>Your JavaScript can use standard web features such as the camera, microphone and geolocation, and AppMint can scan your code to suggest which permission boxes to tick. It also includes a wide set of native plugins (share, haptics, file handling, device information and more) that your code can call. Follow the documentation on freewebtoapk.com for the exact calls.</p>
+
+<p>A good habit is to write code that checks whether a feature exists before using it, so the same project also works in a normal browser.</p>
+
+<h2>Making a game feel like a game</h2>
+
+<ul>
+<li>Set the app to <strong>landscape</strong> and <strong>fullscreen</strong> if your game needs it.</li>
+<li>Test touch controls on a real phone; mouse-only code will frustrate players.</li>
+<li>Store progress with localStorage and test that it survives closing the app.</li>
+<li>Add a splash screen and icon so the app does not look like a prototype.</li>
+</ul>
+
+<p>If your project is a single HTML file, our sister app <strong>Free HTML to APK</strong> from the same developer is built for that quick job. AppMint is the better choice when you also want push notifications, tabs, side menu or ads.</p>
+
+<h2>Testing checklist before you share</h2>
+
+<ol>
+<li>Open the app in airplane mode and visit every screen.</li>
+<li>Rotate the screen and check that layouts hold up.</li>
+<li>Switch the phone to dark mode and look for white flashes.</li>
+<li>Use the Android back button on every page: it should go back, not close the app unexpectedly.</li>
+<li>Reopen the app after force-closing it to confirm saved data is still there.</li>
+</ol>
+
+<h2>Updating a bundled app</h2>
+
+<p>Because the pages are inside the app, a content change means a new build. Open <strong>Update the App</strong>, pick the app, replace the ZIP and build again. Your settings and signing key come back, and the version number is suggested above the one you shipped.</p>
+
+<h2>FAQ</h2>
+
+<h3>Does the app work with no internet?</h3>
+<p>Yes, for everything packaged in the ZIP. Anything that calls an outside server still needs a connection.</p>
+
+<h3>Can I use a React or Vite project?</h3>
+<p>Yes. Build it for production, zip the output folder and import it. Check routing and avoid dependencies that load from a CDN.</p>
+
+<h3>Is there a file size limit?</h3>
+<p>Larger projects make larger apps, so optimise images, audio and video before zipping. Google Play has its own size limits for uploads; check the current numbers in Play Console.</p>
+
+<h3>Where do I start?</h3>
+<p>Get <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint on Google Play</a>, pick your ZIP and build a first version. You can also use the browser builder at freewebtoapk.com.</p>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+</article>
+<section><h2>More AppMint guides</h2><ul class="rel"><li><a href="admob-ads-android-web-app.html">Monetise a Web App with AdMob: Banner, Interstitial, Rewarded</a></li><li><a href="convert-website-to-android-app.html">Convert a Website to an Android App on Your Phone (Free)</a></li><li><a href="publish-website-app-google-play.html">How to Publish a Website App on Google Play (AAB Checklist)</a></li><li><a href="push-notifications-website-app.html">Add Push Notifications to a Website App Without a Server</a></li></ul><p><a href="../">AppMint home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>

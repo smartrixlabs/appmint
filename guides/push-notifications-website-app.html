@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Push Notifications to a Website App Without a Server</title>
+<meta name="description" content="How to send push notifications from a website-based Android app with no backend: schedule, target and A/B test messages using AppMint's send center.">
+<meta name="keywords" content="push notifications website app, android push notifications no server, website to app push, send center, scheduled push notifications, ab test push, appmint push, webview push notifications">
+<link rel="canonical" href="https://smartrixlabs.github.io/appmint/guides/push-notifications-website-app.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Add Push Notifications to a Website App Without a Server"><meta property="og:description" content="How to send push notifications from a website-based Android app with no backend: schedule, target and A/B test messages using AppMint's send center.">
+<meta property="og:url" content="https://smartrixlabs.github.io/appmint/guides/push-notifications-website-app.html"><meta property="og:image" content="https://smartrixlabs.github.io/appmint/appmint-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../appmint-icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Add Push Notifications to a Website App Without a Server","description":"How to send push notifications from a website-based Android app with no backend: schedule, target and A/B test messages using AppMint's send center.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/appmint/appmint-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/appmint/guides/push-notifications-website-app.html","about":{"@type":"SoftwareApplication","name":"AppMint","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.freewebtoapk"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AppMint","item":"https://smartrixlabs.github.io/appmint/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/appmint/guides/"},{"@type":"ListItem","position":3,"name":"Add Push Notifications to a Website App Without a Server","item":"https://smartrixlabs.github.io/appmint/guides/push-notifications-website-app.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need Firebase or my own server?","acceptedAnswer":{"@type":"Answer","text":"Not for the built-in AppMint Push. Your installs register themselves and you send from the in-app send center. Firebase or OneSignal are alternatives if you prefer them."}},{"@type":"Question","name":"Will notifications arrive when the app is closed?","acceptedAnswer":{"@type":"Answer","text":"Yes, that is how push works. Delivery depends on the phone, though: aggressive battery savers on some devices can delay messages."}},{"@type":"Question","name":"Can I schedule or target notifications?","acceptedAnswer":{"@type":"Answer","text":"Yes. The send center supports scheduling, local-time delivery, targeting by tags and A/B tests for installs that have registered."}},{"@type":"Question","name":"Where do I get AppMint?","acceptedAnswer":{"@type":"Answer","text":"It is a free app on Google Play. Build your website app, switch push on and send a test to your own phone in a few minutes."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#16c47f;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">AppMint</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>Add Push Notifications to a Website App Without a Server</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 5 min read</div>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+<p>Push notifications are the fastest way to bring people back to an app. They are also the feature that stops many website owners, because the usual advice involves a Firebase project, server code and keys. If your app was built from a website, you can skip most of that. This guide explains how push works in an <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint</a> app, how to send your first message and how to write notifications people do not mute.</p>
+
+<h2>How push works, in plain English</h2>
+
+<p>When someone installs your app, their phone gets a unique address, called a token, that Google's messaging service can deliver to. A push message is simply a request to Google to deliver text to that address. The phone shows it even when your app is closed.</p>
+
+<p>Normally you would have to collect those tokens and send requests from your own server. In AppMint every install registers itself, and a send center in the app takes care of delivery. You write the message, choose who gets it and tap send.</p>
+
+<h2>Three ways to add push</h2>
+
+<table>
+<thead><tr><th>Option</th><th>Best for</th><th>Needs your own server?</th></tr></thead>
+<tbody>
+<tr><td>AppMint Push (built in)</td><td>Most creators; simplest setup</td><td>No</td></tr>
+<tr><td>OneSignal</td><td>If you already use its dashboard</td><td>No, but needs a OneSignal account</td></tr>
+<tr><td>Firebase</td><td>If you manage your own Firebase project</td><td>Optional</td></tr>
+</tbody>
+</table>
+
+<p>AppMint supports all three. The rest of this article focuses on the built-in option because it needs the least setup.</p>
+
+<h2>Set it up: step by step</h2>
+
+<ol>
+<li><strong>Build or update your app with push turned on.</strong> In the builder, enable AppMint Push in the integration step. If you already built the app, open it from <strong>Update the App</strong>, switch push on and build a new version.</li>
+<li><strong>Install the new build</strong> on a phone and open it once. That registers the install so it can receive messages.</li>
+<li><strong>Allow notifications.</strong> Recent Android versions ask for notification permission. Accept it on your test phone.</li>
+<li><strong>Open the send center</strong> and write a title and a short message.</li>
+<li><strong>Add a link.</strong> Decide which page opens when someone taps the notification, for example a sale page or a new article.</li>
+<li><strong>Send a test to your own phone first.</strong> The send center has a test option so you can see exactly how the notification looks before anyone else does.</li>
+<li><strong>Send it to your audience</strong>, or schedule it for later.</li>
+</ol>
+
+<h2>What the send center can do</h2>
+
+<ul>
+<li><strong>Designs.</strong> Pick from several notification templates and see a live preview. Saved designs let you reuse a look.</li>
+<li><strong>Scheduling.</strong> Choose a time instead of sending immediately, including delivery at the receiver's local time.</li>
+<li><strong>Targeting.</strong> Aim a message at a segment instead of everybody, for example by tags you set from your page.</li>
+<li><strong>A/B tests.</strong> Send two versions to different groups and compare how they perform.</li>
+<li><strong>Automations.</strong> Set up a welcome message for new installs or a win-back message for people who have not opened the app for a while.</li>
+<li><strong>Delivery counts.</strong> See how many devices accepted a message, so you are not guessing.</li>
+</ul>
+
+<p>One honest detail: targeting, local-time delivery, A/B tests and automations reach installs that have registered with the service. Apps built before registration existed will not appear in those audiences until they are rebuilt and updated by users.</p>
+
+<h2>Tagging users from your website</h2>
+
+<p>Because the app loads your site, your pages can tell the app who the visitor is. AppMint exposes small JavaScript calls that let your page set a user ID and tags such as "customer" or "newsletter". Those tags then drive segments in the send center. The builder's documentation on freewebtoapk.com lists the exact calls, so copy them from there rather than guessing the names.</p>
+
+<h2>Sending to a single user from your own system</h2>
+
+<p>Some apps, such as seller dashboards, need to alert one specific person, even when the app is closed. In that case your page can obtain the device token, save it with the user account, and your own backend can send a data message straight to Google's messaging service. AppMint draws that message like any other notification. This route does need your own server and a Firebase service account, so use it only when you truly need per-user alerts.</p>
+
+<h2>Write notifications people keep on</h2>
+
+<ol>
+<li><strong>Be useful or time-sensitive.</strong> "Your order has shipped" earns a tap. "We miss you" every day earns a mute.</li>
+<li><strong>Keep the title under about 40 characters</strong> and the body short enough to read in one glance.</li>
+<li><strong>Lead with the value.</strong> Put the offer, the news or the deadline first.</li>
+<li><strong>Send at sensible hours.</strong> Local-time delivery helps you avoid 3 a.m. alerts.</li>
+<li><strong>Limit frequency.</strong> Start with one or two a week and watch your results before sending more.</li>
+<li><strong>Always link somewhere specific.</strong> A tap should land on the page the message promised.</li>
+</ol>
+
+<h2>Troubleshooting</h2>
+
+<ul>
+<li><strong>Nothing arrives on the test phone.</strong> Check that notifications are allowed for the app in Android settings, and that you opened the new build at least once.</li>
+<li><strong>Some phones are slow.</strong> Battery savers on a few phone brands delay or block background messages. Ask testers to exempt the app from battery optimisation.</li>
+<li><strong>The tap opens the home page.</strong> Check that the link you set is a full address or a valid path on your site.</li>
+<li><strong>Old installs miss new features.</strong> Users must update to the new version of your app to join targeted audiences.</li>
+</ul>
+
+<h2>Respect the rules</h2>
+
+<p>Do not send misleading or deceptive notifications, do not use them for ads that look like system alerts, and give people a way to turn them off in the app's settings. Google Play expects apps to follow its policies on notifications and advertising, and users who feel spammed will uninstall long before a reviewer sees anything.</p>
+
+<h2>FAQ</h2>
+
+<h3>Do I need Firebase or my own server?</h3>
+<p>Not for the built-in AppMint Push. Your installs register themselves and you send from the in-app send center. Firebase or OneSignal are alternatives if you prefer them.</p>
+
+<h3>Will notifications arrive when the app is closed?</h3>
+<p>Yes, that is how push works. Delivery depends on the phone, though: aggressive battery savers on some devices can delay messages.</p>
+
+<h3>Can I schedule or target notifications?</h3>
+<p>Yes. The send center supports scheduling, local-time delivery, targeting by tags and A/B tests for installs that have registered.</p>
+
+<h3>Where do I get AppMint?</h3>
+<p>It is a free app on <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Google Play</a>. Build your website app, switch push on and send a test to your own phone in a few minutes.</p>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+</article>
+<section><h2>More AppMint guides</h2><ul class="rel"><li><a href="admob-ads-android-web-app.html">Monetise a Web App with AdMob: Banner, Interstitial, Rewarded</a></li><li><a href="convert-website-to-android-app.html">Convert a Website to an Android App on Your Phone (Free)</a></li><li><a href="html-zip-to-offline-android-app.html">Turn an HTML, ZIP or React Build into an Offline Android App</a></li><li><a href="publish-website-app-google-play.html">How to Publish a Website App on Google Play (AAB Checklist)</a></li></ul><p><a href="../">AppMint home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>

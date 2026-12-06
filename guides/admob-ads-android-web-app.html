@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monetise a Web App with AdMob: Banner, Interstitial, Rewarded</title>
+<meta name="description" content="How to add AdMob banner, interstitial and rewarded ads to an Android app built from a website or HTML, with placement tips and policy basics. No earnings promised.">
+<meta name="keywords" content="admob android app, monetize website app, admob banner interstitial rewarded, earn from android app, webview app ads, add admob to apk, app monetization, rewarded ads">
+<link rel="canonical" href="https://smartrixlabs.github.io/appmint/guides/admob-ads-android-web-app.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Monetise a Web App with AdMob: Banner, Interstitial, Rewarded"><meta property="og:description" content="How to add AdMob banner, interstitial and rewarded ads to an Android app built from a website or HTML, with placement tips and policy basics. No earnings promised.">
+<meta property="og:url" content="https://smartrixlabs.github.io/appmint/guides/admob-ads-android-web-app.html"><meta property="og:image" content="https://smartrixlabs.github.io/appmint/appmint-1.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../appmint-icon.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Monetise a Web App with AdMob: Banner, Interstitial, Rewarded","description":"How to add AdMob banner, interstitial and rewarded ads to an Android app built from a website or HTML, with placement tips and policy basics. No earnings promised.","datePublished":"2026-12-06","dateModified":"2026-12-06","image":"https://smartrixlabs.github.io/appmint/appmint-1.png","author":{"@type":"Organization","name":"Smartrix Labs","url":"https://github.com/smartrixlabs"},"publisher":{"@type":"Organization","name":"Smartrix Labs"},"mainEntityOfPage":"https://smartrixlabs.github.io/appmint/guides/admob-ads-android-web-app.html","about":{"@type":"SoftwareApplication","name":"AppMint","operatingSystem":"Android","url":"https://play.google.com/store/apps/details?id=com.freewebtoapk"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AppMint","item":"https://smartrixlabs.github.io/appmint/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartrixlabs.github.io/appmint/guides/"},{"@type":"ListItem","position":3,"name":"Monetise a Web App with AdMob: Banner, Interstitial, Rewarded","item":"https://smartrixlabs.github.io/appmint/guides/admob-ads-android-web-app.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which ad formats does AppMint support?","acceptedAnswer":{"@type":"Answer","text":"Banner, interstitial and rewarded ads through AdMob. Apps with ads turned off carry no ads code."}},{"@type":"Question","name":"How much can I earn?","acceptedAnswer":{"@type":"Answer","text":"There is no honest way to say. Earnings depend on your audience size, country, engagement and ad placement. Test, measure and improve over time."}},{"@type":"Question","name":"Can I use test ads?","acceptedAnswer":{"@type":"Answer","text":"Yes, and you should. Use Google's test ad unit IDs while building, and switch to your own IDs only for the release you publish."}},{"@type":"Question","name":"Is AppMint free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. AppMint is free on Google Play. The builder shows ads, and your own app shows ads only if you enable them."}}]}]</script>
+<style>:root{--bg:#0b1220;--card:#121b2e;--text:#e8edf7;--muted:#9fb0cc;--accent:#16c47f;--line:#22304d}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+nav.crumb{padding:22px 0 0;font-size:14px;color:var(--muted)}nav.crumb a{color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:18px 0 10px}.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+h2{font-size:25px;margin:36px 0 12px}h3{font-size:19px;margin:22px 0 6px}
+.cta{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:26px 0}
+.cta img{width:56px;height:56px;border-radius:14px}.cta p{margin:0;flex:1}.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--accent);color:#0b1220;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}pre{background:var(--card);padding:14px;border-radius:10px;overflow:auto}
+ul.rel{padding-left:20px}ul.rel li{margin:8px 0}.list a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--text)}
+.list a.card b{color:var(--accent);font-size:19px}.list a.card span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:560px){.cta{flex-wrap:wrap}}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../">AppMint</a> › <a href="./">Guides</a></nav>
+<article>
+<h1>Monetise a Web App with AdMob: Banner, Interstitial, Rewarded</h1>
+<div class="meta">By Smartrix Labs · 2026-12-06 · 5 min read</div>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+<p>If you have turned a website or an HTML project into an Android app, ads are the simplest way to try earning from it. This guide shows how AdMob ads fit into an <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint</a> app, which format suits which kind of app, and how to avoid the mistakes that cost creators their ad accounts.</p>
+
+<p>One honest note first: ads do not guarantee income. Earnings depend on how many people use your app, where they live, how often they open it and how well your ads are placed. Nobody can promise a number, so plan to test and learn instead of counting on a figure.</p>
+
+<h2>The three main ad formats</h2>
+
+<table>
+<thead><tr><th>Format</th><th>What the user sees</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Banner</td><td>A small strip at the top or bottom</td><td>Content sites, tools, anything people read for a while</td></tr>
+<tr><td>Interstitial</td><td>A full-screen ad between actions</td><td>Natural breaks: level ends, page changes</td></tr>
+<tr><td>Rewarded</td><td>An ad the user chooses to watch for a benefit</td><td>Games, extra credits, unlocking a feature</td></tr>
+</tbody>
+</table>
+
+<p>Banners are the gentlest. Interstitials usually pay more per view but interrupt people, so they need care. Rewarded ads work best because the user opts in.</p>
+
+<h2>Before you start: your AdMob account</h2>
+
+<ol>
+<li><strong>Create an AdMob account</strong> with Google and add your app. Use your real app name and package name.</li>
+<li><strong>Create ad units</strong> for the formats you want. Each unit has an ID that looks like ca-app-pub-xxxx/yyyy.</li>
+<li><strong>Note your AdMob App ID</strong>, which is different from the ad unit IDs.</li>
+<li><strong>Use test ads while you build.</strong> Clicking your own live ads can get an account suspended. Google provides test ad unit IDs for development.</li>
+</ol>
+
+<h2>Adding ads in AppMint</h2>
+
+<ol>
+<li><strong>Open the builder</strong> in <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint</a> and go to the ads section of the integration step.</li>
+<li><strong>Turn AdMob on</strong> and enter your AdMob App ID.</li>
+<li><strong>Enable the formats</strong> you want and paste the matching ad unit IDs.</li>
+<li><strong>Set the interstitial frequency.</strong> You can show one every few page loads. Start with a generous gap, such as every five or more pages, instead of an ad on every tap.</li>
+<li><strong>Build and install the APK</strong> and check how each format behaves on your own phone, with test IDs.</li>
+<li><strong>Switch to your real ad unit IDs</strong> only for the version you publish.</li>
+</ol>
+
+<h2>Ads are optional and lean when off</h2>
+
+<p>An AppMint-built app that has ads turned off does not carry the ads code at all. The app is smaller and does not load any ad library. Turn ads on only if you want them: an app with ads includes the ads SDK and the consent tools it needs.</p>
+
+<h2>Choosing the right format for your app</h2>
+
+<h3>A blog, news or content website</h3>
+<p>Use a banner at the bottom, and perhaps an interstitial every several page views. Keep the reading area free of ads so people stay.</p>
+
+<h3>A utility or tool</h3>
+<p>A bottom banner is usually enough. Add an interstitial only after a task is complete, such as after a file has been converted, never in the middle of it.</p>
+
+<h3>A game</h3>
+<p>Rewarded ads shine here: offer an extra life or bonus coins for watching. Show interstitials between levels, not during play.</p>
+
+<h2>Rewarded ads: the user decides</h2>
+
+<p>Rewarded ads must be a choice. A page can trigger one only from something the user did, such as tapping a "Watch an ad for a bonus" button. Starting a rewarded ad from a timer or automatically on a page change goes against Google's rewarded ad policy and AppMint will ask the user for confirmation first. Make the reward clear before the ad starts and give it as soon as the ad completes.</p>
+
+<p>If you write your own page code, call the ads from your JavaScript using the bridge documented on freewebtoapk.com, and check that the feature exists before using it so the same page also works outside the app.</p>
+
+<h2>Policy basics that protect your account</h2>
+
+<ul>
+<li><strong>Never click your own ads</strong> and never ask users to click them or reward clicks.</li>
+<li><strong>Do not put ads where taps happen by accident</strong>, such as right beside buttons.</li>
+<li><strong>Do not cover content or navigation</strong> with ads.</li>
+<li><strong>Show consent where it is required.</strong> Users in some regions must be asked for consent to personalised ads. AdMob supports a consent message, so set it up in your AdMob account.</li>
+<li><strong>Declare ads in Play Console</strong> when you publish, and keep your privacy policy up to date.</li>
+<li><strong>Keep content suitable.</strong> Ads on adult or otherwise restricted content can violate programme policies.</li>
+<li><strong>Do not publish apps that only exist to show ads.</strong> The app must be useful on its own.</li>
+</ul>
+
+<h2>Test like a user</h2>
+
+<ol>
+<li>Install the build on a real phone with test IDs.</li>
+<li>Open the app ten times and notice how it feels. If you are tired of the ads, so are your users.</li>
+<li>Check that banners do not hide menus or tabs and that the back button closes an ad as expected.</li>
+<li>Check landscape and portrait.</li>
+<li>Confirm rewards are given only when an ad is actually completed.</li>
+</ol>
+
+<h2>Measure and adjust</h2>
+
+<p>Give new settings a few days, then compare. In the AdMob dashboard, look at impressions, fill rate and revenue per thousand impressions. Change one thing at a time: the interstitial gap, then banner placement, then formats. If your retention drops after a change, undo it. A user who stays for months is worth far more than a few extra impressions today.</p>
+
+<h2>Combine ads with other ways to earn</h2>
+
+<p>Ads are one option. Many creators also sell something real, such as products from a shop site, bookings or a subscription. A website app can support those directly. Ads work best as a bonus on top of an app people already like using.</p>
+
+<h2>FAQ</h2>
+
+<h3>Which ad formats does AppMint support?</h3>
+<p>Banner, interstitial and rewarded ads through AdMob. Apps with ads turned off carry no ads code.</p>
+
+<h3>How much can I earn?</h3>
+<p>There is no honest way to say. Earnings depend on your audience size, country, engagement and ad placement. Test, measure and improve over time.</p>
+
+<h3>Can I use test ads?</h3>
+<p>Yes, and you should. Use Google's test ad unit IDs while building, and switch to your own IDs only for the release you publish.</p>
+
+<h3>Is AppMint free to use?</h3>
+<p>Yes. <a href="https://play.google.com/store/apps/details?id=com.freewebtoapk">AppMint is free on Google Play</a>. The builder shows ads, and your own app shows ads only if you enable them.</p>
+<div class="cta"><img src="../appmint-icon.png" alt="AppMint icon"><p><b>AppMint</b> is free on Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.freewebtoapk">Get AppMint</a></div>
+</article>
+<section><h2>More AppMint guides</h2><ul class="rel"><li><a href="convert-website-to-android-app.html">Convert a Website to an Android App on Your Phone (Free)</a></li><li><a href="html-zip-to-offline-android-app.html">Turn an HTML, ZIP or React Build into an Offline Android App</a></li><li><a href="publish-website-app-google-play.html">How to Publish a Website App on Google Play (AAB Checklist)</a></li><li><a href="push-notifications-website-app.html">Add Push Notifications to a Website App Without a Server</a></li></ul><p><a href="../">AppMint home</a></p></section>
+</div>
+<footer class="wrap">Made by <a href="https://github.com/smartrixlabs">Smartrix Labs</a> · <a href="https://smartrixlabs.github.io/appmint/">AppMint</a> · <a href="https://smartrixlabs.github.io/free-html-to-apk/">Free HTML to APK</a> · <a href="https://smartrixlabs.github.io/fireadmin/">FireAdmin</a> · <a href="https://smartrixlabs.github.io/pooldrive/">PoolDrive</a></footer>
+</body>
+</html>
