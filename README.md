@@ -126,8 +126,15 @@ Only internet access by default. Every other permission (camera, location, stora
 
 ---
 
+
+
 ## Guides
 
+- [Monetise a Web App with AdMob: Banner, Interstitial, Rewarded](https://smartrixlabs.github.io/appmint/guides/admob-ads-android-web-app.html)
+- [Convert a Website to an Android App on Your Phone (Free)](https://smartrixlabs.github.io/appmint/guides/convert-website-to-android-app.html)
+- [Turn an HTML, ZIP or React Build into an Offline Android App](https://smartrixlabs.github.io/appmint/guides/html-zip-to-offline-android-app.html)
+- [How to Publish a Website App on Google Play (AAB Checklist)](https://smartrixlabs.github.io/appmint/guides/publish-website-app-google-play.html)
+- [Add Push Notifications to a Website App Without a Server](https://smartrixlabs.github.io/appmint/guides/push-notifications-website-app.html)
 - [Publishing a Website or WebView App on Google Play: A Pre-Launch Checklist](https://smartrixlabs.hashnode.dev)
 - [Website builder and documentation: freewebtoapk.com](https://freewebtoapk.com)
 
